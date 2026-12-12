@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Вход</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<main class="form">
+
+    <h1>Вход</h1>
+
+    <!-- Сообщение об ошибке входа -->
+    <p th:if="${param.error}" style="color: red;">
+        Неверный логин или пароль.
+    </p>
+
+    <!-- Сообщение после регистрации -->
+    <p th:if="${param.registered}" style="color: green;">
+        Регистрация выполнена. Войдите в аккаунт.
+    </p>
+
+    <!-- Сообщение после выхода -->
+    <p th:if="${param.logout}" style="color: green;">
+        Вы вышли из аккаунта.
+    </p>
+
+    <form method="post" th:action="@{/login}">
+
+        <input
+                type="text"
+                name="username"
+                placeholder="Логин"
+                required
+        >
+
+        <input
+                type="password"
+                name="password"
+                placeholder="Пароль"
+                required
+        >
+
+        <button type="submit">
+            Войти
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/register">
+        Регистрация
+    </a>
+
+    <br>
+
+    <a href="/">
+        На главную
+    </a>
+
+</main>
+
+</body>
+</html>

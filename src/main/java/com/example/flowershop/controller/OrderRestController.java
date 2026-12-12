@@ -1,0 +1,3 @@
+package com.example.flowershop.controller;
+import com.example.flowershop.model.OrderModel; import com.example.flowershop.service.OrderService; import io.swagger.v3.oas.annotations.tags.Tag; import org.springframework.web.bind.annotation.*;
+@RestController @RequestMapping("/api/orders") @Tag(name="Заказы",description="CRUD и оформление заказов") public class OrderRestController extends BaseApiController<OrderModel>{private final OrderService service;public OrderRestController(OrderService service){this.service=service;}protected OrderService service(){return service;} @PostMapping("/checkout") public OrderModel checkout(@RequestParam String username){return service.checkout(username);} }

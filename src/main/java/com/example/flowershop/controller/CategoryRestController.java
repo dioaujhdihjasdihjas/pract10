@@ -1,0 +1,3 @@
+package com.example.flowershop.controller;
+import com.example.flowershop.model.CategoryModel; import com.example.flowershop.service.CategoryService; import io.swagger.v3.oas.annotations.tags.Tag; import org.springframework.web.bind.annotation.*;
+@RestController @RequestMapping("/api/categories") @Tag(name="Категории",description="CRUD-операции категорий") public class CategoryRestController extends BaseApiController<CategoryModel>{private final CategoryService service;public CategoryRestController(CategoryService service){this.service=service;}protected CategoryService service(){return service;}}

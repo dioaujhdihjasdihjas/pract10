@@ -1,0 +1,3 @@
+package com.example.flowershop.controller;
+import com.example.flowershop.model.CartItemModel; import com.example.flowershop.service.CartItemService; import io.swagger.v3.oas.annotations.tags.Tag; import org.springframework.web.bind.annotation.*;
+@RestController @RequestMapping("/api/cart-items") @Tag(name="Позиции корзины",description="CRUD позиций корзины") public class CartItemRestController extends BaseApiController<CartItemModel>{private final CartItemService service;public CartItemRestController(CartItemService service){this.service=service;}protected CartItemService service(){return service;}}

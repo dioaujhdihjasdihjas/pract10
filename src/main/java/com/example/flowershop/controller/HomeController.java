@@ -1,0 +1,3 @@
+package com.example.flowershop.controller;
+import com.example.flowershop.service.ProductService; import org.springframework.stereotype.Controller; import org.springframework.ui.Model; import org.springframework.web.bind.annotation.*;
+@Controller public class HomeController { private final ProductService products; public HomeController(ProductService products){this.products=products;} @GetMapping("/") public String home(@RequestParam(required=false) String q,Model model){model.addAttribute("products",q==null?products.findAll():products.search(q));model.addAttribute("q",q);return "index";} @GetMapping("/login") String login(){return "login";} @GetMapping("/access-denied") String denied(){return "access-denied";} }

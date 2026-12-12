@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<main class="form">
+
+    <h1>Регистрация</h1>
+
+    <form method="post"
+          th:action="@{/register}"
+          th:object="${user}">
+
+        <!-- CSRF-токен Spring Security -->
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+
+        <!-- Общие ошибки -->
+        <div th:if="${#fields.hasGlobalErrors()}">
+
+            <p th:each="e : ${#fields.globalErrors()}"
+               th:text="${e}">
+            </p>
+
+        </div>
+
+        <!-- Логин -->
+        <input type="text"
+               th:field="*{username}"
+               placeholder="Логин"
+               required>
+
+        <!-- Email -->
+        <input type="email"
+               th:field="*{email}"
+               placeholder="Email"
+               required>
+
+        <!-- Пароль -->
+        <input type="password"
+               th:field="*{password}"
+               placeholder="Пароль"
+               required>
+
+        <button type="submit">
+            Создать аккаунт
+        </button>
+
+    </form>
+
+    <a href="/login">
+        Войти
+    </a>
+
+</main>
+
+</body>
+</html>

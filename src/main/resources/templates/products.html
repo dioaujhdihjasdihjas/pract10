@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Товары</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<main class="container">
+
+    <h1>Управление товарами</h1>
+
+    <div class="actions">
+        <a href="/manager/products/new" class="button">
+            Добавить цветок
+        </a>
+
+        <a href="/" class="link">
+            Каталог
+        </a>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Название</th>
+            <th>Категория</th>
+            <th>Цена</th>
+            <th>Количество</th>
+            <th>Действия</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:each="product : ${products}">
+
+            <td th:text="${product.name}">
+                Название
+            </td>
+
+            <td th:text="${product.category.name}">
+                Категория
+            </td>
+
+            <td th:text="${product.price}">
+                0
+            </td>
+
+            <td th:text="${product.quantity}">
+                0
+            </td>
+
+            <td>
+
+                <a th:href="@{/manager/products/{id}/edit(id=${product.id})}">
+                    Изменить
+                </a>
+
+                <form th:action="@{/manager/products/{id}/delete(id=${product.id})}"
+                      method="post"
+                      style="display:inline;">
+
+                    <button type="submit">
+                        Удалить
+                    </button>
+
+                </form>
+
+            </td>
+
+        </tr>
+
+        </tbody>
+    </table>
+
+</main>
+
+</body>
+</html>

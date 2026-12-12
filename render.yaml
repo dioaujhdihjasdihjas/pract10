@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: flowershop-https
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DB_HOST
+        fromDatabase:
+          name: flowershop-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: flowershop-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: flowershop-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: flowershop-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: flowershop-db
+          property: password
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: MANAGER_PASSWORD
+        generateValue: true
+
+databases:
+  - name: flowershop-db
+    plan: free
+    region: frankfurt
+    databaseName: flowershop
+    user: flowershop
+    ipAllowList: []
