@@ -25,4 +25,15 @@ public class ProductModel implements Identifiable {
     public BigDecimal getPrice(){return price;} public void setPrice(BigDecimal price){this.price=price;}
     public Integer getQuantity(){return quantity;} public void setQuantity(Integer quantity){this.quantity=quantity;}
     public CategoryModel getCategory(){return category;} public void setCategory(CategoryModel category){this.category=category;}
+    @Transient
+    public String getImagePath() {
+        String image = switch (name == null ? "" : name) {
+            case "Букет «Весна»" -> "spring";
+            case "Красные розы" -> "red-roses";
+            case "Орхидея", "Букет «Орхидея»" -> "orchid-bouquet";
+            case "Подарочный набор" -> "gift-set";
+            default -> "tenderness";
+        };
+        return "/images/products/" + image + ".jpg";
+    }
 }

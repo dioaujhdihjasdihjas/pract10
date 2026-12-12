@@ -1,0 +1,14 @@
+{
+  "generation_mode": "built-in image_gen",
+  "purpose": "Illustrations for the educational FlowerShop catalog",
+  "asset_directory": "src/main/resources/static/images/products",
+  "format": "JPEG, 960 x 720",
+  "common_prompt": "Use case: product-mockup. Asset type: photograph for a FlowerShop product catalog card. Create one photorealistic professional florist product photograph, landscape 4:3 framing, subject centered fully inside the frame with comfortable margins, soft daylight from upper left, pale ivory seamless studio background, soft natural shadow, crisp realistic petals and leaves. No people, hands, labels, letters, logos, text, watermarks or collage.",
+  "assets": [
+    {"file": "tenderness.jpg", "subject": "A round hand-tied bouquet of blush pink roses with delicate fresh eucalyptus greenery, elegant pale pink matte paper wrapping and a simple satin ribbon."},
+    {"file": "spring.jpg", "subject": "A fresh spring bouquet of tulips in pink, white, peach and soft yellow, with natural green leaves, light paper wrapping and a simple ribbon."},
+    {"file": "red-roses.jpg", "subject": "A classic florist bouquet of fifteen rich red roses with deep green leaves, tasteful white matte paper wrapping and a red satin ribbon."},
+    {"file": "orchid-bouquet.jpg", "prompt": "Use case: product-mockup. Asset type: FlowerShop catalog product photograph. A beautiful hand-tied florist bouquet of freshly CUT white orchid flowers and soft green eucalyptus, wrapped in pale pink matte paper with a satin ribbon. The cut stems are tied together and visible below the wrapping. ONLY a florist bouquet of cut flowers: absolutely NO flowerpot, planter, vase, soil, living potted plant or container. Photorealistic professional studio product photography, soft daylight, pale ivory seamless background and subtle natural shadow. Landscape 4:3 composition with the entire bouquet centered inside the frame. No people, hands, labels, text, brands, watermarks or collage."},
+    {"file": "gift-set.jpg", "subject": "An elegant floral gift set: a small bouquet of pink and cream flowers beside a small box of chocolates and a blank folded greeting card, carefully arranged as a florist product, no visible branding or lettering."}
+  ]
+}

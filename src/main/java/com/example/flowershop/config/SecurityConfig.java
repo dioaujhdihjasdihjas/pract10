@@ -60,7 +60,7 @@ public class SecurityConfig {
     public SecurityFilterChain pageSecurity(HttpSecurity http) throws Exception {
         transport(http);
         http.authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/css/**", "/register", "/login", "/error",
+                        .requestMatchers("/", "/css/**", "/images/**", "/register", "/login", "/error",
                                 "/health", "/access-denied", "/swagger-ui/**", "/swagger-ui.html",
                                 "/v3/api-docs/**").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")

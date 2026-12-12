@@ -54,9 +54,19 @@ public class DataInitializer implements CommandLineRunner {
             product("Букет «Нежность»", "Розовые розы и нежная зелень", "2490.00", 12, bouquets);
             product("Букет «Весна»", "Тюльпаны разных оттенков", "1990.00", 15, bouquets);
             product("Красные розы", "Классический букет из 15 роз", "2990.00", 10, roses);
-            product("Орхидея", "Комнатная орхидея в декоративном кашпо", "1790.00", 8, house);
+            product("Букет «Орхидея»", "Срезанные белые орхидеи с эвкалиптом в нежной упаковке", "1790.00", 8, bouquets);
             product("Подарочный набор", "Цветы, открытка и сладкий подарок", "3490.00", 7, gifts);
         }
+
+        // Update only the untouched original sample item; preserve its ID and stock.
+        products.findByName("Орхидея")
+                .filter(p -> "Комнатная орхидея в декоративном кашпо".equals(p.getDescription()))
+                .ifPresent(p -> {
+                    p.setName("Букет «Орхидея»");
+                    p.setDescription("Срезанные белые орхидеи с эвкалиптом в нежной упаковке");
+                    p.setCategory(bouquets);
+                    products.save(p);
+                });
 
         if (!users.existsByUsername("admin")) {
             UserModel admin = new UserModel();
