@@ -83,6 +83,16 @@ class ApiIntegrationTests {
             }
         }
         assertThat(documented).isEqualTo(44);
+        for (String endpoint:List.of("/api/auth/login","/api/auth/register")) {
+            Map<String,Map<String,Object>> responses=JsonPath.parse(schema).read("$.paths['"+endpoint+"'].post.responses");
+            for (var response:responses.entrySet()) {
+                if (!response.getKey().startsWith("4")) continue;
+                Map<String,Map<String,Object>> content=(Map<String,Map<String,Object>>)response.getValue().get("content");
+                for (var media:content.values()) {
+                    assertThat(((Map<?,?>)media.get("schema")).get("$ref")).isEqualTo("#/components/schemas/ApiError");
+                }
+            }
+        }
         mvc.perform(get("/swagger-ui.html")).andExpect(status().is3xxRedirection());
         mvc.perform(get("/images/products/tenderness.jpg")).andExpect(status().isOk());
     }
