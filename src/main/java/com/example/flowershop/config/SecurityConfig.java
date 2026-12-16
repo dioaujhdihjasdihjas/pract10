@@ -6,7 +6,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpMethod;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -16,6 +15,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 
 @Configuration
 public class SecurityConfig {
@@ -23,6 +23,8 @@ public class SecurityConfig {
     private boolean requireHttps;
     @Value("${server.port:8080}")
     private int serverPort;
+    @Value("${app.security.hsts-enabled:true}")
+    private boolean hstsEnabled;
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -37,21 +39,28 @@ public class SecurityConfig {
                 .orElseThrow(() -> new UsernameNotFoundException("Пользователь не найден"));
     }
 
-    // The REST API uses HTTP Basic over HTTPS, never browser session cookies.
+    // Swagger and REST clients use signed JWTs; browser session cookies do not authenticate this chain.
     @Bean
     @Order(1)
-    public SecurityFilterChain apiSecurity(HttpSecurity http) throws Exception {
+    public SecurityFilterChain apiSecurity(HttpSecurity http, JwtAuthenticationConverter converter) throws Exception {
         transport(http);
         http.securityMatcher("/api/**")
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/register").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/products", "/api/products/**",
                                 "/api/categories", "/api/categories/**").permitAll()
                         .requestMatchers("/api/products", "/api/products/**", "/api/categories",
                                 "/api/categories/**").hasAnyRole("MANAGER", "ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/orders/checkout").authenticated()
                         .anyRequest().hasRole("ADMIN"))
-                .httpBasic(Customizer.withDefaults());
+                .oauth2ResourceServer(resource -> resource
+                        .jwt(jwt -> jwt.jwtAuthenticationConverter(converter))
+                        .authenticationEntryPoint((request, response, error) -> ApiSecurityErrors.unauthorized(response)))
+                .exceptionHandling(errors -> errors
+                        .authenticationEntryPoint((request, response, error) -> ApiSecurityErrors.unauthorized(response))
+                        .accessDeniedHandler((request, response, error) -> ApiSecurityErrors.forbidden(response)));
         return http.build();
     }
 
@@ -74,6 +83,9 @@ public class SecurityConfig {
     }
 
     private void transport(HttpSecurity http) throws Exception {
+        if (!hstsEnabled) {
+            http.headers(headers -> headers.httpStrictTransportSecurity(hsts -> hsts.disable()));
+        }
         if (requireHttps) {
             // A hosting-assigned backend port still has public HTTPS on port 443.
             http.portMapper(ports -> ports.http(80).mapsTo(443).http(serverPort).mapsTo(443));

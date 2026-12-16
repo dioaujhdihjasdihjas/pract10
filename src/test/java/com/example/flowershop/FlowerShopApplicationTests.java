@@ -31,7 +31,7 @@ class FlowerShopApplicationTests {
                 .andExpect(jsonPath("$.status").value("UP"));
         mvc.perform(get("/css/style.css").secure(true)).andExpect(status().isOk());
         mvc.perform(get("/v3/api-docs").secure(true)).andExpect(status().isOk())
-                .andExpect(jsonPath("$.components.securitySchemes.basicAuth.scheme").value("basic"));
+                .andExpect(jsonPath("$.components.securitySchemes.bearerAuth.scheme").value("bearer"));
     }
 
     @Test
@@ -50,9 +50,9 @@ class FlowerShopApplicationTests {
         mvc.perform(get("/api/users").secure(true)).andExpect(status().isUnauthorized());
         mvc.perform(post("/api/products").secure(true).contentType("application/json").content("{}"))
                 .andExpect(status().isUnauthorized());
-        mvc.perform(get("/api/users").secure(true).with(httpBasic("manager", "manager123")))
+        mvc.perform(get("/api/users").secure(true).header("Authorization", "Bearer "+token("manager","manager123")))
                 .andExpect(status().isForbidden());
-        mvc.perform(get("/api/users").secure(true).with(httpBasic("admin", "admin123")))
+        mvc.perform(get("/api/users").secure(true).header("Authorization", "Bearer "+token("admin","admin123")))
                 .andExpect(status().isOk()).andExpect(jsonPath("$[0].password").doesNotExist());
         mvc.perform(get("/manager/products").secure(true).with(user("shopper").roles("USER")))
                 .andExpect(status().isForbidden());
@@ -99,5 +99,12 @@ class FlowerShopApplicationTests {
                 .andExpect(content().string(containsString("Ваша корзина пуста")));
         mvc.perform(post("/cart/add/1").secure(true).session(session).param("quantity", "1"))
                 .andExpect(status().isForbidden());
+    }
+
+    private String token(String username, String password) throws Exception {
+        String body=mvc.perform(post("/api/auth/login").secure(true).contentType("application/json")
+                        .content("{\"username\":\""+username+"\",\"password\":\""+password+"\"}"))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        return com.jayway.jsonpath.JsonPath.parse(body).read("$.accessToken",String.class);
     }
 }
